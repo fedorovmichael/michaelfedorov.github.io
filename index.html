@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Fedorov | Tech Lead & AI Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="favicon-lp.webp?v=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004182;
+            border-right: solid 2px #ccc;
+            margin-right: 20px;
+            padding-right: 20px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #008080, #20b2aa);
+            color: white;
+            padding: 100px 20px;
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .profile-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 550px;
+            height: 550px;
+            z-index: 2;
+        }
+
+        .profile-pic {
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgb(0 0 0 / 53%);
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            color: #000;
+            z-index: 2;
+            min-width: 240px;
+            font-size: 24px;
+            display: flex;
+            height: 70px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero.loaded .floating-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .badge1 {
+            top: 30px;
+            left: -46%;
+        }
+
+        .badge2 {
+            top: 30px;
+            right: -43%;
+        }
+
+        .badge3 {
+            top: 222px;
+            left: -54%;
+        }
+
+        .badge4 {
+            top: 222px;
+            right: -54%;
+        }
+
+        .badge5 {
+            bottom: 15px;
+            left: -40%;
+        }
+
+        .badge6 {
+            bottom: 15px;
+            right: -38%;
+        }
+
+        .hero-angle {
+            position: absolute;
+            left: -10vw;
+            bottom: -5vw;
+            z-index: 1;
+            width: 120vw;
+            height: 28vw;
+            margin-right: auto;
+            margin-left: auto;
+            background-color: #f4f4f4;
+            -webkit-transform: translate(0px, 10vw) rotate(-14deg);
+            -ms-transform: translate(0px, 10vw) rotate(-14deg);
+            transform: translate(0px, 10vw) rotate(-14deg);
+        }
+
+        .nav-bar {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            right: 0px;
+            z-index: 100;
+            display: -ms-grid;
+            display: grid;
+            margin: 20px;
+            -webkit-box-pack: justify;
+            -webkit-justify-content: space-between;
+            -ms-flex-pack: justify;
+            justify-content: space-between;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            grid-auto-columns: 1fr;
+            grid-column-gap: 0px;
+            grid-row-gap: 0px;
+            -ms-grid-columns: 1fr auto 1fr;
+            grid-template-columns: 1fr auto 1fr;
+            -ms-grid-rows: auto;
+            grid-template-rows: auto;
+            border-radius: 12px;
+            background-color: #fff;
+            box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.12);
+            height: 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .experience-wraper{
+           padding-right: 10%;
+           padding-left: 10%;
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgb(0 0 0 / 15%);
+        }
+
+        .section h2 {
+            color: #004182;
+            padding-bottom: 5px;
+        }
+
+        .contact-info a {
+            text-decoration: none;
+            color: #004182;
+        }
+
+        .skills ul,
+        .experience ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skills ul li,
+        .experience ul li {
+            background: #004182;
+            color: white;
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .experience-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 5px solid #20b2aa;
+            text-align: left;
+        }
+        .hero-content{
+            color: #004182;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #20b2aa;
+            color: #fff;
+            margin-top: 20px;
+        }
+        i {
+            font-size: 40px;
+            color: #20b2aa;
+            margin-right: 10px;
+        }
+    </style>
+
+    <script>
+        window.addEventListener("load", function () {
+            document.querySelector(".hero").classList.add("loaded");
+        });
+    </script>
+</head>
+
+<body>
+    <div data-collapse="medium" data-animation="over-right" data-duration="400" data-doc-height="1" role="banner" class="nav-bar w-nav">
+        <div class="logo">Michael Fedorov</div>
+        <div>
+            <i class="fab fa-linkedin" style="font-size: 24px; margin-right: 5px; color:#004182"></i> 
+            <a style="color:#004182; text-decoration: none;" href="https://www.linkedin.com/in/michael-fedorov-549b7754" target="_blank">
+                LinkedIn Profile
+            </a>
+        </div>
+    </div>
+
+
+    <div class="hero">
+        <div class="profile-container">
+            <img src="profile-pic-lp.webp" alt="Michael Fedorov" class="profile-pic">
+            <div class="floating-badge badge1">
+                <i class="fab fa-react"></i>
+                React.js
+            </div>
+            <div class="floating-badge badge2">
+                <i class="fab fa-node-js"></i>
+                Node.js
+            </div>
+            <div class="floating-badge badge3">
+                <i class="fas fa-database"></i>
+		psql & mongo
+            </div>
+            <div class="floating-badge badge4">
+                <i class="fab fa-python"></i>
+                Python
+            </div>
+            <div class="floating-badge badge5">
+                <i class="fab fa-aws"></i>
+                Amazon
+            </div>
+            <div class="floating-badge badge6">
+                <i class="fab fa-docker"></i>
+                Docker
+            </div>
+        </div>
+        <div class="hero-angle"></div>
+    </div>
+    <div class="hero-content">
+        <h1>Tech Lead & Web Developer</h1>
+        <p>Bringing innovation to the world of AI & Web Development</p>
+    </div>
+    <div class="experience-wraper">
+        <div class="section experience">
+            <h2>Work Experience</h2>
+            <div class="experience-item">
+                <strong>Tech Lead - Realcommerce</strong> (2021 - Present)
+                <p>Designed and managed databases (PostgreSQL, MongoDB, MySQL, Redis). Used technologies: React, Redux, Next.js, TypeScript, Express, NestJS, AWS, Docker.</p>
+            </div>
+            <div class="experience-item">
+                <strong>Freelancer - Full Stack Developer</strong> (2017 - 2021)
+                <p>Worked on multiple projects for companies like Bank Leumi, myQuest, and Fun-Time, developing web and desktop applications using Node.js, React, Vue, and ASP.NET.</p>
+            </div>
+            <div class="experience-item">
+                <strong>Developer - AVAYA</strong> (2014 - 2017)
+                <p>Developed and maintained web and Windows applications using C#, ASP.NET, and React. Managed MSSQL and PostgreSQL databases.</p>
+            </div>
+            <div class="experience-item">
+                <strong>.NET Developer - ITNAVIGATOR</strong> (2010 - 2014)
+                <p>Developed ASP.NET and Windows applications. Managed MySQL and MSSQL databases.</p>
+            </div>
+            <div class="experience-item">
+                <strong>.NET Developer - Microsoft KamTec</strong> (2009 - 2010)
+                <p>Developed web applications using .NET, AJAX, and XML Web Services.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2024 Michael Fedorov. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
+
